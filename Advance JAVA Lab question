@@ -1,0 +1,494 @@
+//1 Introduction to Java
+
+import java.util.Scanner;
+
+public class StudentMarks {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter roll number: ");
+        int roll = sc.nextInt();
+        System.out.print("Enter marks1: ");
+        int m1 = sc.nextInt();
+        System.out.print("Enter marks2: ");
+        int m2 = sc.nextInt();
+        System.out.print("Enter marks3: ");
+        int m3 = sc.nextInt();
+
+        int total = m1 + m2 + m3;
+        double avg = total / 3.0;
+
+        System.out.println("Total: " + total);
+        System.out.println("Average: " + avg);
+    }
+}
+QUESTION 2
+import java.util.Scanner;
+
+public class Calculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter first number: ");
+        double a = sc.nextDouble();
+        System.out.print("Enter second number: ");
+        double b = sc.nextDouble();
+        System.out.print("Enter operator (+, -, *, /): ");
+        char op = sc.next().charAt(0);
+
+        switch(op) {
+            case '+': System.out.println("Result: " + (a + b)); break;
+            case '-': System.out.println("Result: " + (a - b)); break;
+            case '*': System.out.println("Result: " + (a * b)); break;
+            case '/': System.out.println("Result: " + (a / b)); break;
+            default: System.out.println("Invalid operator");
+        }
+    }
+}
+QUESTION 3
+import java.util.Scanner;
+
+public class EvenOddCheck {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = sc.nextInt();
+
+        if (num % 2 == 0)
+            System.out.println(num + " is Even");
+        else
+            System.out.println(num + " is Odd");
+
+        sc.close();
+    }
+}
+//CLASS AND OBJECT
+QUESTION1
+import java.util.Scanner;
+
+class Student {
+    String name;
+    int id;
+    double marks;
+
+    void inputDetails() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Name: ");
+        name = sc.nextLine();
+        System.out.print("Enter ID: ");
+        id = sc.nextInt();
+        System.out.print("Enter Marks: ");
+        marks = sc.nextDouble();
+    }
+
+    void displayDetails() {
+        System.out.println("\n--- Student Details ---");
+        System.out.println("Name: " + name);
+        System.out.println("ID: " + id);
+        System.out.println("Marks: " + marks);
+    }
+
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.inputDetails();
+        s.displayDetails();
+    }
+}
+
+QUESTION2
+class Rectangle {
+    double length, breadth;
+
+    Rectangle(double l, double b) {
+        length = l;
+        breadth = b;
+    }
+
+    double area() {
+        return length * breadth;
+    }
+
+    double perimeter() {
+        return 2 * (length + breadth);
+    }
+
+    void display() {
+        System.out.println("Area: " + area());
+        System.out.println("Perimeter: " + perimeter());
+    }
+}
+
+
+QUESTION3
+class TemperatureConverter {
+
+    double celsiusToFahrenheit(double c) {
+        return (c * 9 / 5) + 32;
+    }
+
+    double fahrenheitToCelsius(double f) {
+        return (f - 32) * 5 / 9;
+    }
+}
+
+// Main class to test
+public class Main {
+    public static void main(String[] args) {
+        // Rectangle test
+        Rectangle r = new Rectangle(5, 3);
+        r.display();
+
+        // TemperatureConverter test
+        TemperatureConverter t = new TemperatureConverter();
+        System.out.println("25°C in Fahrenheit: " + t.celsiusToFahrenheit(25));
+        System.out.println("77°F in Celsius: " + t.fahrenheitToCelsius(77));
+    }
+}
+//INHERITENCE
+QUESTION1
+class Person {
+    String name;
+    int age;
+
+    Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    void display() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+}
+
+class Teacher extends Person {
+    String subject;
+    double salary;
+
+    Teacher(String name, int age, String subject, double salary) {
+        super(name, age);  // call parent constructor
+        this.subject = subject;
+        this.salary = salary;
+    }
+
+    void display() {
+        super.display();
+        System.out.println("Subject: " + subject + ", Salary: " + salary);
+    }
+}
+
+public class Main1 {
+    public static void main(String[] args) {
+        Teacher t = new Teacher("Raj", 35, "Maths", 50000);
+        t.display();
+    }
+}
+
+QUESTION2
+class Person {
+    Person() {
+        System.out.println("Person constructor called");
+    }
+}
+
+class Employee extends Person {
+    Employee() {
+        super();  // call Person constructor
+        System.out.println("Employee constructor called");
+    }
+}
+
+class Manager extends Employee {
+    Manager() {
+        super();  // call Employee constructor
+        System.out.println("Manager constructor called");
+    }
+}
+
+public class Main2 {
+    public static void main(String[] args) {
+        Manager m = new Manager();
+    }
+}
+
+QUESTION3
+class Animal {
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+    void sound() {
+        System.out.println("Cat meows");
+    }
+}
+
+class Cow extends Animal {
+    void sound() {
+        System.out.println("Cow moos");
+    }
+}
+
+public class Main3 {
+    public static void main(String[] args) {
+        Animal a;
+
+        a = new Dog();
+        a.sound();
+
+        a = new Cat();
+        a.sound();
+
+        a = new Cow();
+        a.sound();
+    }
+}
+//POLYMORPHISM
+QUESTION1
+class Calculator {
+    int multiply(int a,int b){ return a*b; }
+    double multiply(double a,double b){ return a*b; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Calculator c=new Calculator();
+        System.out.println("Int multiply: "+c.multiply(5,3));
+        System.out.println("Double multiply: "+c.multiply(2.5,4.2));
+    }
+}
+
+QUESTION2
+class Shape { 
+    double area(){ return 0; } 
+}
+class Circle extends Shape { 
+    double r; Circle(double r){ this.r=r; } 
+    double area(){ return 3.14*r*r; } 
+}
+class Triangle extends Shape { 
+    double b,h; Triangle(double b,double h){ this.b=b; this.h=h; } 
+    double area(){ return 0.5*b*h; } 
+}
+class Rectangle extends Shape { 
+    double l,w; Rectangle(double l,double w){ this.l=l; this.w=w; } 
+    double area(){ return l*w; } 
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Shape s;
+        s=new Circle(5);     System.out.println("Circle: "+s.area());
+        s=new Triangle(4,6); System.out.println("Triangle: "+s.area());
+        s=new Rectangle(3,7);System.out.println("Rectangle: "+s.area());
+    }
+}
+
+QUESTION3
+class Animal {}
+class Dog extends Animal {}
+class Cat extends Animal {}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+
+        System.out.println(a instanceof Dog);     // true
+        System.out.println(a instanceof Cat);     // false
+        System.out.println(a instanceof Animal);  // true
+    }
+}
+//ABSTRACTION AND ENCAPSULATION
+QUESTION1
+abstract class Appliance {
+    abstract void start();
+}
+class Fan extends Appliance {
+    void start(){ System.out.println("Fan started"); }
+}
+class WashingMachine extends Appliance {
+    void start(){ System.out.println("Washing Machine started"); }
+}
+public class Main1 {
+    public static void main(String[] args) {
+        Appliance a=new Fan(); a.start();
+        a=new WashingMachine(); a.start();
+    }
+}
+
+QUESTION2
+class BankAccount {
+    private int accNo;
+    private double balance;
+
+    public int getAccNo(){ return accNo; }
+    public void setAccNo(int accNo){ this.accNo=accNo; }
+
+    public double getBalance(){ return balance; }
+    public void setBalance(double balance){ this.balance=balance; }
+}
+public class Main2 {
+    public static void main(String[] args) {
+        BankAccount b=new BankAccount();
+        b.setAccNo(101); b.setBalance(5000);
+        System.out.println("Acc: "+b.getAccNo()+" Balance: "+b.getBalance());
+    }
+}
+
+QUESTION3
+interface Drawable { void draw(); }
+class Circle implements Drawable {
+    public void draw(){ System.out.println("Drawing Circle"); }
+}
+class Square implements Drawable {
+    public void draw(){ System.out.println("Drawing Square"); }
+}
+public class Main3 {
+    public static void main(String[] args) {
+        Drawable d=new Circle(); d.draw();
+        d=new Square(); d.draw();
+    }
+}
+
+//PACKAGE AND ACCESS CONTROL
+QUESTION1
+package mathops;
+
+public class Operations {
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public int subtract(int a, int b) {
+        return a - b;
+    }
+}
+import mathops.Operations;
+
+public class MainTest {
+    public static void main(String[] args) {
+        Operations op = new Operations();
+        System.out.println("Add: " + op.add(5, 3));
+        System.out.println("Subtract: " + op.subtract(5, 3));
+    }
+}
+
+QUESTION2
+class Example {
+    private int a = 10;
+    public int b = 20;
+    protected int c = 30;
+    int d = 40;   // default access
+
+    private void showA() {
+        System.out.println("Private a = " + a);
+    }
+
+    public void showB() {
+        System.out.println("Public b = " + b);
+    }
+
+    protected void showC() {
+        System.out.println("Protected c = " + c);
+    }
+
+    void showD() {
+        System.out.println("Default d = " + d);
+    }
+}
+
+class TestAccess {
+    public static void main(String[] args) {
+        Example e = new Example();
+        // e.showA();   
+        e.showB();
+        e.showC();
+        e.showD();
+    }
+}
+
+QUESTION3
+package package1;
+
+public class A {
+    public void show() {
+        System.out.println("Hello from A");
+    }
+}
+package package2;
+import package1.A;
+
+public class B {
+    public static void main(String[] args) {
+        A obj = new A();
+        obj.show();
+    }
+}
+
+// EXCEPTION HANDLING
+QUESTION1
+import java.util.Scanner;
+
+class Divide {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter two numbers: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+
+        try {
+            int result = a / b;
+            System.out.println("Result = " + result);
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Cannot divide by zero");
+        }
+    }
+}
+
+QUESTION2
+class ArrayDemo {
+    public static void main(String[] args) {
+        int arr[] = {10, 20, 30};
+
+        try {
+            System.out.println(arr[5]); // invalid index
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Invalid array index");
+        }
+    }
+}
+
+QUESTION3
+
+import java.util.Scanner;
+
+class AgeException extends Exception {
+    AgeException(String msg) { super(msg); }
+}
+
+class TestAge {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter age: ");
+        int age = sc.nextInt();
+
+        try {
+            if (age < 18) 
+                throw new AgeException("Age must be 18 or above");
+            else 
+                System.out.println("Valid age: " + age);
+        } catch (AgeException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+
+
+
